@@ -4,9 +4,9 @@
 [![npm downloads](https://img.shields.io/npm/dm/@dinakars777/cmd-rescue.svg?style=flat-square)](https://www.npmjs.com/package/@dinakars777/cmd-rescue)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
 
-> Never Google a terminal error again.
+> Stop Googling terminal errors.
 
-`cmd-rescue` is an AI-powered CLI wrapper that intercepts failing terminal commands, analyzes the stack trace with an LLM, explains what went wrong, and generates the exact fix command. Just hit **Enter** to auto-apply it.
+`cmd-rescue` intercepts failing commands, analyzes the error with an LLM, and generates the fix. Hit **Enter** to apply it.
 
 ## Features
 
