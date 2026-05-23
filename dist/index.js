@@ -3,7 +3,7 @@
 // src/index.ts
 import { intro, outro, spinner, isCancel, confirm, note } from "@clack/prompts";
 import pc2 from "picocolors";
-import { execaCommand } from "execa";
+import { execa, execaCommand } from "execa";
 
 // src/core.ts
 import OpenAI from "openai";
@@ -53,17 +53,26 @@ ${output.slice(-2e3)}`;
 }
 
 // src/index.ts
+function formatCommand(args) {
+  return args.map((arg) => {
+    if (/^[A-Za-z0-9_./:@%+=,-]+$/.test(arg)) {
+      return arg;
+    }
+    return JSON.stringify(arg);
+  }).join(" ");
+}
 async function main() {
   const args = process.argv.slice(2);
   if (args.length === 0) {
     console.error(pc2.red("Please provide a command to run (e.g., cmd-rescue npm install failing-pkg)"));
     process.exit(1);
   }
-  const command = args.join(" ");
+  const command = formatCommand(args);
+  const [executable, ...commandArgs] = args;
   console.log(pc2.gray(`> ${command}`));
   try {
     console.log();
-    const child = execaCommand(command, {
+    const child = execa(executable, commandArgs, {
       reject: false
     });
     child.stdout?.pipe(process.stdout);
