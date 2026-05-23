@@ -1,8 +1,18 @@
 #!/usr/bin/env node
 import { intro, outro, spinner, select, isCancel, confirm, note } from '@clack/prompts';
 import pc from 'picocolors';
-import { execaCommand } from 'execa';
+import { execa, execaCommand } from 'execa';
 import { explainAndFixError } from './core';
+
+function formatCommand(args: string[]): string {
+  return args.map((arg) => {
+    if (/^[A-Za-z0-9_./:@%+=,-]+$/.test(arg)) {
+      return arg;
+    }
+
+    return JSON.stringify(arg);
+  }).join(' ');
+}
 
 async function main() {
   const args = process.argv.slice(2);
@@ -11,7 +21,8 @@ async function main() {
     process.exit(1);
   }
 
-  const command = args.join(' ');
+  const command = formatCommand(args);
+  const [executable, ...commandArgs] = args;
 
   console.log(pc.gray(`> ${command}`));
 
@@ -19,7 +30,7 @@ async function main() {
     console.log();
 
     // Run the command, stream output to current terminal, but also capture it
-    const child = execaCommand(command, { 
+    const child = execa(executable, commandArgs, {
       reject: false 
     });
     
